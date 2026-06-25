@@ -1,0 +1,61 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nouvelle Note</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToVosNotes()">
+        <ion-icon name="list-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="form-header ion-padding">
+    <h1>Prendre une note </h1>
+    <p>Gardez une trace de vos idées et de vos cours.</p>
+  </div>
+
+  <ion-grid class="responsive-container">
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" size-md="8" size-lg="6">
+        <ion-card class="form-card">
+          <ion-card-content>
+            <ion-list lines="none">
+              <ion-item class="custom-input-item">
+                <ion-icon name="bookmark-outline" slot="start" color="primary"></ion-icon>
+                <ion-label position="stacked">Matière / Sujet</ion-label>
+                <ion-input [(ngModel)]="note.subject" placeholder="Ex: Mathématiques, Idée de projet..."></ion-input>
+              </ion-item>
+
+              <ion-item class="custom-input-item textarea-item">
+                <ion-icon name="create-outline" slot="start" color="primary"></ion-icon>
+                <ion-label position="stacked">Contenu de la note</ion-label>
+                <ion-textarea [(ngModel)]="note.content" placeholder="Écrivez ici..." [autoGrow]="true" rows="6"></ion-textarea>
+              </ion-item>
+
+              <ion-item class="custom-toggle-item">
+                <ion-icon name="alert-circle-outline" slot="start" color="warning"></ion-icon>
+                <ion-label>Marquer comme important</ion-label>
+                <ion-toggle [(ngModel)]="note.important" color="warning"></ion-toggle>
+              </ion-item>
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+
+        <div class="ion-padding">
+          <ion-button expand="block" class="main-action-btn" (click)="saveNote()">
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            Enregistrer la note
+          </ion-button>
+          
+          <ion-button expand="block" fill="clear" color="medium" (click)="goToVosNotes()">
+            Voir toutes mes notes
+          </ion-button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

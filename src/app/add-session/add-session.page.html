@@ -1,0 +1,115 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nouvelle Session</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToHistory()">
+        <ion-icon name="journal-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="form-header ion-padding">
+    <h1>Planifier une session </h1>
+    <p>Définissez vos objectifs et votre durée de travail.</p>
+  </div>
+
+  <ion-grid class="responsive-container">
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" size-md="10" size-lg="8">
+        <ion-card class="form-card">
+          <ion-card-content>
+            <ion-list lines="none">
+              <ion-item class="custom-input-item">
+                <ion-icon name="book-outline" slot="start" color="primary"></ion-icon>
+                <ion-label position="stacked">Matière</ion-label>
+                <ion-input [(ngModel)]="session.subject" placeholder="Ex: Algorithmique, Physique..."></ion-input>
+              </ion-item>
+
+              <ion-item class="custom-input-item textarea-item">
+                <ion-icon name="flash-outline" slot="start" color="primary"></ion-icon>
+                <ion-label position="stacked">Objectif de la session</ion-label>
+                <ion-textarea [(ngModel)]="session.objective" placeholder="Ce que vous voulez accomplir..." [autoGrow]="true"></ion-textarea>
+              </ion-item>
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+
+        <div class="section-title ion-padding-horizontal">
+          <h3>Détails du planning</h3>
+        </div>
+
+        <ion-card class="form-card">
+          <ion-card-content>
+            <ion-list lines="none">
+              <ion-item class="custom-input-item date-item">
+                <ion-icon name="calendar-outline" slot="start" color="secondary"></ion-icon>
+                <ion-label>Date & Heure</ion-label>
+                <ion-datetime-button datetime="datetime"></ion-datetime-button>
+                <ion-modal [keepContentsMounted]="true">
+                  <ng-template>
+                    <ion-datetime id="datetime" [(ngModel)]="session.date" presentation="date-time"></ion-datetime>
+                  </ng-template>
+                </ion-modal>
+              </ion-item>
+
+              <div class="duration-section ion-padding-vertical">
+                <ion-label class="duration-label">
+                  <ion-icon name="timer-outline"></ion-icon> Durée : <strong>{{ session.duration }} minutes</strong>
+                </ion-label>
+                
+                <ion-segment [(ngModel)]="durationMode" mode="ios" class="custom-segment">
+                  <ion-segment-button value="pomodoro">
+                    <ion-label>Pomodoro</ion-label>
+                  </ion-segment-button>
+                  <ion-segment-button value="quick">
+                    <ion-label>Rapide</ion-label>
+                  </ion-segment-button>
+                  <ion-segment-button value="custom">
+                    <ion-label>Perso</ion-label>
+                  </ion-segment-button>
+                </ion-segment>
+
+                <div [ngSwitch]="durationMode" class="duration-options">
+                  <div *ngSwitchCase="'pomodoro'" class="pomodoro-box" (click)="setPomodoro()">
+                    <p>25 minutes concentrées</p>
+                  </div>
+                  
+                  <div *ngSwitchCase="'quick'" class="quick-chips">
+                    <ion-chip (click)="setQuick(15)" [color]="session.duration === '15' ? 'secondary' : 'medium'">15m</ion-chip>
+                    <ion-chip (click)="setQuick(30)" [color]="session.duration === '30' ? 'secondary' : 'medium'">30m</ion-chip>
+                    <ion-chip (click)="setQuick(45)" [color]="session.duration === '45' ? 'secondary' : 'medium'">45m</ion-chip>
+                    <ion-chip (click)="setQuick(60)" [color]="session.duration === '60' ? 'secondary' : 'medium'">1h</ion-chip>
+                  </div>
+
+                  <div *ngSwitchCase="'custom'">
+                    <ion-item class="custom-input-item">
+                      <ion-input type="number" [(ngModel)]="session.duration" placeholder="Minutes..."></ion-input>
+                    </ion-item>
+                  </div>
+                </div>
+              </div>
+
+              <ion-item class="custom-toggle-item">
+                <ion-icon name="notifications-outline" slot="start" color="tertiary"></ion-icon>
+                <ion-label>Rappel automatique</ion-label>
+                <ion-toggle [(ngModel)]="session.notify" (ionChange)="onNotifyToggle($event)" color="tertiary"></ion-toggle>
+              </ion-item>
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+
+        <div class="ion-padding">
+          <ion-button expand="block" class="main-action-btn" (click)="saveSession()">
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            Lancer la planification
+          </ion-button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

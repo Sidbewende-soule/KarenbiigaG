@@ -1,0 +1,84 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Historique</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="changeSort('date')">
+        <ion-icon name="funnel-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button routerLink="/add-session">
+        <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="form-header ion-padding">
+    <h1>Mes Sessions ⏱️</h1>
+    <p>Suivez votre progression et votre temps d'étude.</p>
+  </div>
+
+  <div class="filter-chips ion-padding-horizontal">
+    <ion-chip (click)="changeSort('date')" outline="true">Récents</ion-chip>
+    <ion-chip (click)="changeSort('subject')" outline="true">Matière</ion-chip>
+    <ion-chip (click)="changeSort('duration')" outline="true">Durée</ion-chip>
+  </div>
+
+  <ion-grid class="responsive-container">
+    <ion-row *ngIf="sessions.length > 0; else empty">
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let s of sessions">
+        <ion-card class="session-card">
+          <ion-card-header>
+            <div class="session-header-row">
+              <ion-card-title>{{ s.subject }}</ion-card-title>
+              <div class="duration-badge">
+                <ion-icon name="timer-outline"></ion-icon>
+                {{ s.duration }} min
+              </div>
+            </div>
+            <p class="session-date">{{ s.date | date:'dd/MM/yyyy HH:mm' }}</p>
+          </ion-card-header>
+
+          <ion-card-content>
+            <div *ngIf="editSessionId === s.id; else displayContent" class="edit-form">
+              <ion-item class="custom-input-item">
+                <ion-input [(ngModel)]="editSubject" placeholder="Matière"></ion-input>
+              </ion-item>
+              <ion-item class="custom-input-item">
+                <ion-textarea [(ngModel)]="editObjective" placeholder="Objectif" autoGrow="true"></ion-textarea>
+              </ion-item>
+              <div class="edit-actions">
+                <ion-button size="small" (click)="saveEdit(s)">Sauvegarder</ion-button>
+                <ion-button size="small" fill="clear" color="medium" (click)="editSessionId = null">Annuler</ion-button>
+              </div>
+            </div>
+            <ng-template #displayContent>
+              <p class="session-objective"><strong>Objectif :</strong> {{ s.objective }}</p>
+            </ng-template>
+          </ion-card-content>
+
+          <div class="card-footer-actions ion-padding">
+            <ion-button fill="clear" size="small" (click)="startEdit(s)">
+              <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" size="small" color="danger" (click)="deleteSession(s.id)">
+              <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ng-template #empty>
+    <div class="empty-state ion-padding ion-text-center">
+      <ion-icon name="calendar-outline" class="empty-icon"></ion-icon>
+      <h3>Aucune session</h3>
+      <p>Planifiez votre première session pour commencer.</p>
+      <ion-button routerLink="/add-session" fill="outline">Nouvelle session</ion-button>
+    </div>
+  </ng-template>
+</ion-content>

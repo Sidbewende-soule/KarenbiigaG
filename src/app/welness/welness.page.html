@@ -1,0 +1,98 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Bien-être Étudiant</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Citation du jour -->
+  <div class="quote-container ion-padding">
+    <div class="quote-card glass-container">
+      <ion-icon name="sparkles-outline" class="quote-icon"></ion-icon>
+      <p class="quote-text">"{{ dailyQuote }}"</p>
+      <p class="quote-author">— {{ author }}</p>
+    </div>
+  </div>
+
+  <div class="section-title ion-padding-horizontal">
+    <h2>Conseils de réussite 🎓</h2>
+    <p>Améliorez vos habitudes pour une meilleure productivité.</p>
+  </div>
+
+  <ion-grid class="responsive-container ion-padding-bottom">
+    <ion-row>
+      <ion-col size="12" size-md="6" size-lg="4">
+        <ion-card class="tip-card h-100">
+          <ion-card-header>
+            <div class="tip-icon-wrapper alarm">
+              <ion-icon name="alarm-outline"></ion-icon>
+            </div>
+            <ion-card-title>Organiser son temps</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            Utilisez un planning ou un agenda pour planifier vos sessions d'étude et vos pauses. La méthode Pomodoro est excellente pour rester concentré.
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" size-md="6" size-lg="4">
+        <ion-card class="tip-card h-100">
+          <ion-card-header>
+            <div class="tip-icon-wrapper book">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+            <ion-card-title>Notes efficaces</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            Notez les points clés pendant vos cours et reformulez-les avec vos propres mots. Essayez la méthode Cornell pour une meilleure structure.
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" size-md="6" size-lg="4">
+        <ion-card class="tip-card h-100">
+          <ion-card-header>
+            <div class="tip-icon-wrapper review">
+              <ion-icon name="eye-outline"></ion-icon>
+            </div>
+            <ion-card-title>Révision régulière</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            Faites des révisions courtes mais régulières pour mieux mémoriser. La répétition espacée est la clé d'une mémoire à long terme.
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" size-md="6" size-lg="4">
+        <ion-card class="tip-card h-100">
+          <ion-card-header>
+            <div class="tip-icon-wrapper break">
+              <ion-icon name="cafe-outline"></ion-icon>
+            </div>
+            <ion-card-title>L'importance des pauses</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            Prendre des pauses de 5 à 10 minutes toutes les 45-50 minutes augmente radicalement votre capacité de concentration sur la durée.
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" size-md="6" size-lg="4">
+        <ion-card class="tip-card h-100">
+          <ion-card-header>
+            <div class="tip-icon-wrapper group">
+              <ion-icon name="people-outline"></ion-icon>
+            </div>
+            <ion-card-title>Étudier en groupe</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            Discuter et échanger avec vos camarades permet de confronter vos compréhensions et de solidifier vos connaissances.
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

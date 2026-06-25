@@ -1,0 +1,107 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Karenbiiga</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/settings">
+        <ion-icon name="settings-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="welcome-section ion-padding">
+    <h1>Ne y waongo ! </h1>
+    <p>Comment avance votre journée d'étude ?</p>
+  </div>
+
+  <ion-grid class="ion-padding responsive-container">
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="6" size-md="4" size-lg="3">
+        <ion-card class="dashboard-card primary" routerLink="/add-session">
+          <div class="card-header-stats">
+            <div class="card-icon">
+              <ion-icon name="time-outline"></ion-icon>
+            </div>
+            <ion-badge color="light" class="dashboard-badge" *ngIf="sessionCount > 0">{{ sessionCount }}</ion-badge>
+          </div>
+          <ion-text>
+            <h3>Session</h3>
+            <p>Ajouter</p>
+          </ion-text>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="6" size-md="4" size-lg="3">
+        <ion-card class="dashboard-card secondary" routerLink="/note">
+          <div class="card-header-stats">
+            <div class="card-icon">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+            <ion-badge color="light" class="dashboard-badge" *ngIf="noteCount > 0">{{ noteCount }}</ion-badge>
+          </div>
+          <ion-text>
+            <h3>Note</h3>
+            <p>Créer</p>
+          </ion-text>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="6" size-md="4" size-lg="3">
+        <ion-card class="dashboard-card tertiary" routerLink="/welness">
+          <div class="card-icon">
+            <ion-icon name="bulb-outline"></ion-icon>
+          </div>
+          <ion-text>
+            <h3>Conseils</h3>
+            <p>S'inspirer</p>
+          </ion-text>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="6" size-md="4" size-lg="3">
+        <ion-card class="dashboard-card success" routerLink="/vo-sessions">
+          <div class="card-icon">
+            <ion-icon name="journal-outline"></ion-icon>
+          </div>
+          <ion-text>
+            <h3>Historique</h3>
+            <p>Voir tout</p>
+          </ion-text>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" size-md="8" size-lg="6">
+        <ion-card class="dashboard-card long" routerLink="/resources">
+          <ion-icon name="folder-outline" slot="start" style="color: var(--ion-color-secondary)"></ion-icon>
+          <ion-text>
+            <h3>Mes Ressources</h3>
+            <p>Documents et liens utiles</p>
+          </ion-text>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-row class="ion-justify-content-center">
+    <ion-col size="12" size-md="8" size-lg="6">
+      <ion-card class="dashboard-card long" routerLink="/planning">
+        <ion-icon name="calendar-outline" slot="start"></ion-icon>
+        <ion-text>
+          <h3>Planification & Support</h3>
+          <p>Contactez notre équipe d'experts</p>
+        </ion-text>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+
+
+
+  <div class="footer-info ion-padding ion-text-center">
+    <ion-button fill="clear" color="medium" routerLink="/apropos-de">
+      <ion-icon name="information-circle-outline" slot="start"></ion-icon>
+      À propos de Karenbiiga
+    </ion-button>
+  </div>
+</ion-content>

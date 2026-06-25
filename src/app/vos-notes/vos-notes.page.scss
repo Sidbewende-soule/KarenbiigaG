@@ -1,0 +1,101 @@
+/* ===================== HEADER ===================== */
+ion-header {
+  ion-toolbar {
+    --background: transparent;
+    --color: var(--ion-color-dark);
+    font-weight: 700;
+  }
+}
+
+/* ===================== FILTER CHIPS ===================== */
+.filter-chips {
+  margin-bottom: 10px;
+  display: flex;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  
+  &::-webkit-scrollbar { display: none; }
+  
+  ion-chip {
+    font-weight: 600;
+  }
+}
+
+/* ===================== NOTE CARDS ===================== */
+.note-card {
+  margin: 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  
+  &.important {
+    border-left: 5px solid var(--ion-color-warning);
+  }
+}
+
+.note-card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  ion-card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ion-color-dark);
+  }
+  
+  ion-icon { font-size: 20px; }
+}
+
+.note-date {
+  font-size: 0.8rem;
+  color: var(--ion-color-medium);
+  margin-top: 4px;
+}
+
+.note-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ion-color-dark);
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ===================== ACTIONS ===================== */
+.card-footer-actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding: 8px 16px;
+}
+
+.edit-textarea {
+  border: 1px solid var(--ion-color-primary);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: #fdfdfd;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ===================== EMPTY STATE ===================== */
+.empty-state {
+  margin-top: 100px;
+  .empty-icon {
+    font-size: 80px;
+    color: var(--ion-color-medium);
+    opacity: 0.3;
+    margin-bottom: 20px;
+  }
+  h3 { color: var(--ion-color-dark); margin-bottom: 8px; }
+  p { color: var(--ion-color-medium); margin-bottom: 24px; }
+}

@@ -1,0 +1,87 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" icon="chevron-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Paramètres</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="form-header ion-padding">
+    <h1>Personnalisation 🎨</h1>
+    <p>Configurez l'application selon vos préférences.</p>
+  </div>
+
+  <ion-grid class="responsive-container">
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" size-md="8" size-lg="6">
+        
+        <div class="settings-section">
+          <h3 class="section-title ion-padding-horizontal">Apparence</h3>
+          <ion-card class="settings-card">
+            <ion-card-content>
+              <ion-list lines="none">
+                <ion-item class="settings-item">
+                  <ion-icon name="color-palette-outline" slot="start" color="primary"></ion-icon>
+                  <ion-label>Thème de l'application</ion-label>
+                  <ion-select [value]="currentTheme" (ionChange)="changeTheme($event)" interface="popover">
+                    <ion-select-option *ngFor="let theme of themes" [value]="theme.value">
+                      {{ theme.name }}
+                    </ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-list>
+            </ion-card-content>
+          </ion-card>
+        </div>
+
+        <div class="settings-section">
+          <h3 class="section-title ion-padding-horizontal">Préférences</h3>
+          <ion-card class="settings-card">
+            <ion-card-content>
+              <ion-list lines="none">
+                <ion-item class="settings-item">
+                  <ion-icon name="notifications-outline" slot="start" color="secondary"></ion-icon>
+                  <ion-label>Notifications</ion-label>
+                  <ion-toggle [(ngModel)]="notifications" color="secondary"></ion-toggle>
+                </ion-item>
+
+                <ion-item class="settings-item">
+                  <ion-icon name="language-outline" slot="start" color="tertiary"></ion-icon>
+                  <ion-label>Langue</ion-label>
+                  <ion-select value="fr" interface="popover">
+                    <ion-select-option value="fr">Français</ion-select-option>
+                    <ion-select-option value="en">English</ion-select-option>
+                    <ion-select-option value="mo">Mooré</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </ion-list>
+            </ion-card-content>
+          </ion-card>
+        </div>
+
+        <div class="settings-section">
+          <h3 class="section-title ion-padding-horizontal">Sécurité</h3>
+          <ion-card class="settings-card">
+            <ion-card-content>
+              <ion-list lines="none">
+                <ion-item class="settings-item">
+                  <ion-icon name="lock-closed-outline" slot="start" color="danger"></ion-icon>
+                  <ion-label>Verrouiller l'accès</ion-label>
+                  <ion-toggle color="danger"></ion-toggle>
+                </ion-item>
+              </ion-list>
+            </ion-card-content>
+          </ion-card>
+        </div>
+
+        <div class="ion-padding ion-text-center">
+          <p class="app-version">Karenbiiga v1.0.0</p>
+          <p class="copyright">Développé avec ❤️ pour les étudiants</p>
+        </div>
+
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

@@ -1,0 +1,78 @@
+/* ===================== HEADER ===================== */
+ion-header {
+  ion-toolbar {
+    --background: transparent;
+    --color: var(--ion-color-dark);
+    font-weight: 700;
+  }
+}
+
+/* ===================== FORM HEADER ===================== */
+.form-header {
+  padding-top: 20px;
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 4px;
+  }
+  p {
+    color: var(--ion-color-medium);
+    margin-top: 0;
+  }
+}
+
+/* ===================== SECTIONS ===================== */
+.settings-section {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ion-color-medium);
+  margin-bottom: 10px;
+}
+
+/* ===================== CARDS ===================== */
+.settings-card {
+  margin: 0 16px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  border: none;
+  
+  ion-card-content {
+    padding: 0;
+  }
+}
+
+.settings-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 56px;
+  --background: transparent;
+  
+  ion-icon {
+    font-size: 22px;
+    margin-right: 16px;
+  }
+  
+  ion-label {
+    font-weight: 600;
+    color: var(--ion-color-dark);
+  }
+}
+
+/* ===================== FOOTER ===================== */
+.app-version {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ion-color-medium);
+  margin-bottom: 4px;
+}
+
+.copyright {
+  font-size: 0.8rem;
+  color: var(--ion-color-medium);
+  opacity: 0.7;
+}

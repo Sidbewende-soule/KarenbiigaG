@@ -1,0 +1,21 @@
+.splash-logo {
+  width: 150px;
+  height: 150px;
+  animation: bounce 1.5s ease-in-out infinite;
+  margin: auto;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+ion-back-button {
+  --padding-start: 2px;
+  --padding-end: 2px;
+  --icon-font-size: 18px;   /* icône plus petite */
+}
+ion-button[slot="start"] {
+  --padding-start: 0;
+  --padding-end: 0;
+  transform: scale(0.8);
+}

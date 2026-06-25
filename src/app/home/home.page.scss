@@ -1,0 +1,133 @@
+/* ===================== HEADER ===================== */
+ion-header {
+  ion-toolbar {
+    --background: transparent;
+    --color: var(--ion-color-dark);
+    font-weight: 800;
+    font-size: 1.2rem;
+  }
+}
+
+/* ===================== WELCOME SECTION ===================== */
+.welcome-section {
+  padding-top: 20px;
+  text-align: center;
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 4px;
+    color: var(--ion-color-dark);
+  }
+  p {
+    color: var(--ion-color-medium);
+    font-size: 1.1rem;
+    margin-top: 0;
+  }
+}
+
+/* ===================== DASHBOARD CARDS ===================== */
+.dashboard-card {
+  margin: 8px 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  height: 160px;
+  justify-content: space-between;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  border: none;
+  
+  .card-header-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .dashboard-badge {
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    color: white;
+  }
+
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  
+  p {
+    margin: 4px 0 0 0;
+    font-size: 0.85rem;
+    opacity: 0.7;
+  }
+
+  &.primary {
+    background: linear-gradient(135deg, var(--theme-grad-primary-start) 0%, var(--theme-grad-primary-end) 100%);
+    color: white;
+    .card-icon { background: rgba(255,255,255,0.2); color: white; }
+    h3, p { color: white; }
+  }
+
+  &.secondary {
+    background: linear-gradient(135deg, var(--theme-grad-secondary-start) 0%, var(--theme-grad-secondary-end) 100%);
+    color: white;
+    .card-icon { background: rgba(255,255,255,0.2); color: white; }
+    h3, p { color: white; }
+  }
+
+  &.tertiary {
+    background: linear-gradient(135deg, var(--theme-grad-tertiary-start) 0%, var(--theme-grad-tertiary-end) 100%);
+    color: white;
+    .card-icon { background: rgba(255,255,255,0.2); color: white; }
+    h3, p { color: white; }
+  }
+
+  &.success {
+    background: linear-gradient(135deg, var(--theme-grad-success-start) 0%, var(--theme-grad-success-end) 100%);
+    color: white;
+    .card-icon { background: rgba(255,255,255,0.2); color: white; }
+    h3, p { color: white; }
+  }
+
+  &.long {
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 16px;
+    background: white;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    
+    ion-icon {
+      font-size: 32px;
+      margin-right: 16px;
+      color: var(--ion-color-primary);
+    }
+    
+    h3 { color: var(--ion-color-dark); font-size: 1rem; }
+    p { color: var(--ion-color-medium); }
+  }
+}
+
+/* ===================== FOOTER ===================== */
+.footer-info {
+  margin-top: 20px;
+  opacity: 0.8;
+}
